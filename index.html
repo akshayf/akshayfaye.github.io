@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Akshay Faye | Principal Mobile &amp; AI Architect</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #080d1a;
+      --surface: #0f172a;
+      --card: rgba(15, 23, 42, 0.72);
+      --card-hover: rgba(30, 41, 59, 0.85);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --border: rgba(148, 163, 184, 0.16);
+      --glow: rgba(56, 189, 248, 0.14);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.12), transparent 36%),
+        radial-gradient(circle at 85% 20%, rgba(129, 140, 248, 0.10), transparent 34%);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+
+    /* Sticky Nav */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(8, 13, 26, 0.78);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+    .brand {
+      font-weight: 800;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .brand span { color: var(--accent); }
+    .nav-links { display: flex; align-items: center; gap: 24px; }
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-cta {
+      padding: 7px 14px;
+      border-radius: 8px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--accent) !important;
+      font-weight: 600 !important;
+    }
+    .nav-cta:hover { background: rgba(56, 189, 248, 0.2); }
+
+    /* Hero */
+    header { padding: 84px 0 64px; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      color: var(--accent);
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 22px;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 10px #22c55e;
+    }
+    h1 {
+      font-size: clamp(2.5rem, 5vw, 3.75rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 14px;
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, #38bdf8 0%, #818cf8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .subtitle {
+      font-size: clamp(1.08rem, 2vw, 1.3rem);
+      color: #cbd5e1;
+      font-weight: 500;
+      margin-bottom: 20px;
+    }
+    .summary {
+      color: var(--muted);
+      max-width: 760px;
+      font-size: 1.02rem;
+      margin-bottom: 32px;
+    }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 48px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: linear-gradient(135deg, #38bdf8 0%, #6366f1 100%);
+      color: #ffffff;
+      box-shadow: 0 8px 24px -8px rgba(56, 189, 248, 0.55);
+    }
+    .btn-secondary {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover { background: var(--card-hover); border-color: rgba(56, 189, 248, 0.45); }
+
+    /* Stats Strip */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+    }
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+    .stat-num {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+    .stat-label { font-size: 0.85rem; color: var(--muted); margin-top: 2px; }
+
+    /* Sections */
+    section { padding: 64px 0; border-top: 1px solid var(--border); }
+    .section-kicker {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    h2 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 28px;
+    }
+
+    /* Skills Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(56, 189, 248, 0.4);
+      background: var(--card-hover);
+    }
+    .card h3 { font-size: 1.02rem; font-weight: 700; color: var(--text); margin-bottom: 12px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; }
+    .tag {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: #cbd5e1;
+      background: rgba(148, 163, 184, 0.08);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    /* Timeline */
+    .timeline { position: relative; padding-left: 26px; }
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 6px;
+      top: 8px;
+      bottom: 8px;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--accent), rgba(129, 140, 248, 0.2));
+    }
+    .exp-item {
+      position: relative;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px 26px;
+      margin-bottom: 20px;
+    }
+    .exp-item::before {
+      content: "";
+      position: absolute;
+      left: -25px;
+      top: 28px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 3px solid var(--bg);
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.6);
+    }
+    .exp-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+    .exp-title { font-weight: 700; font-size: 1.12rem; color: var(--text); }
+    .exp-date {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.1);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .exp-company { font-size: 0.94rem; color: #cbd5e1; margin-bottom: 14px; font-weight: 500; }
+    .exp-item ul { padding-left: 18px; color: var(--muted); font-size: 0.94rem; }
+    .exp-item li { margin-bottom: 7px; }
+    .exp-item li strong { color: #e2e8f0; font-weight: 600; }
+
+    /* Credentials Grid */
+    .cred-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+    .cred-title { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); font-weight: 700; margin-bottom: 8px; }
+    .cred-item { font-size: 0.96rem; color: var(--text); font-weight: 600; margin-bottom: 4px; }
+    .cred-sub { font-size: 0.88rem; color: var(--muted); }
+
+    /* Footer */
+    footer {
+      padding: 48px 0;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    footer a { color: var(--accent); text-decoration: none; font-weight: 500; }
+    footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 640px) {
+      .nav-links a:not(.nav-cta) { display: none; }
+      header { padding: 56px 0 44px; }
+      .timeline { padding-left: 18px; }
+      .exp-item::before { left: -17px; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="container nav-inner">
+      <a class="brand" href="#">Akshay <span>Faye</span></a>
+      <div class="nav-links">
+        <a href="#skills">Skills</a>
+        <a href="#experience">Experience</a>
+        <a href="#credentials">Credentials</a>
+        <a class="nav-cta" href="mailto:fayeakshay@gmail.com">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="container">
+    <div class="badge"><span class="dot"></span> Somerset, NJ &bull; Open to Principal &amp; Architect Roles</div>
+    <h1>Hi, I'm <span class="gradient-text">Akshay Faye</span></h1>
+    <div class="subtitle">Principal / Senior Mobile &amp; AI Engineer &bull; System Architect &bull; AWS</div>
+    <p class="summary">
+      15+ years architecting high-scale FinTech, Banking, and Telecommunications platforms serving 40M+ active users.
+      Deep expertise spanning Android (Kotlin, Jetpack Compose, Material 3, AOSP, C++), iOS (Swift/SwiftUI), KMP,
+      AWS cloud architectures, and Generative AI / RAG / Agentic workflows. Patent holder in mobile network biometric authentication.
+    </p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="mailto:fayeakshay@gmail.com">Email Me</a>
+      <a class="btn btn-secondary" href="https://www.linkedin.com/in/akshay-faye/" target="_blank" rel="noopener noreferrer">LinkedIn &nearr;</a>
+      <a class="btn btn-secondary" href="https://github.com/YOUR-GITHUB-USERNAME" target="_blank" rel="noopener noreferrer">GitHub &nearr;</a>
+    </div>
+
+    <div class="stats">
+      <div class="stat-card">
+        <div class="stat-num">15+ yrs</div>
+        <div class="stat-label">Mobile, AOSP &amp; Architecture</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">40M+</div>
+        <div class="stat-label">Active Users Served</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">&minus;30%</div>
+        <div class="stat-label">Post-Release Critical Bugs</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num">1 Patent</div>
+        <div class="stat-label">Biometric Auth &amp; Fraud Mitigation</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="skills">
+      <div class="section-kicker">Technical Stack</div>
+      <h2>Core Expertise</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Mobile &amp; Cross-Platform</h3>
+          <div class="tags">
+            <span class="tag">Android</span><span class="tag">iOS</span><span class="tag">KMP</span>
+            <span class="tag">Jetpack Compose</span><span class="tag">Material 3 (MDS)</span>
+            <span class="tag">SwiftUI</span><span class="tag">React Native</span><span class="tag">WCAG/A11y</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Languages &amp; Architecture</h3>
+          <div class="tags">
+            <span class="tag">Kotlin</span><span class="tag">Java</span><span class="tag">Swift</span>
+            <span class="tag">Python</span><span class="tag">C/C++</span><span class="tag">TypeScript</span>
+            <span class="tag">Clean Arch</span><span class="tag">MVI / MVVM</span><span class="tag">Coroutines / Flow</span>
+            <span class="tag">Hilt</span><span class="tag">Room DB</span><span class="tag">BLE</span><span class="tag">Payment APIs</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>AI, ML &amp; Automation</h3>
+          <div class="tags">
+            <span class="tag">LLMs</span><span class="tag">RAG</span><span class="tag">Hybrid Search</span>
+            <span class="tag">Pinecone</span><span class="tag">Agentic AI / MCP</span>
+            <span class="tag">LLM Evals</span><span class="tag">Claude</span><span class="tag">Cursor</span>
+            <span class="tag">Copilot</span><span class="tag">n8n</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Cloud, Backend &amp; DevOps</h3>
+          <div class="tags">
+            <span class="tag">AWS (Bedrock, Lambda, S3)</span><span class="tag">GCP</span><span class="tag">Firebase</span>
+            <span class="tag">REST / GraphQL</span><span class="tag">Kafka</span><span class="tag">Spring</span>
+            <span class="tag">Hibernate</span><span class="tag">MySQL</span><span class="tag">Docker / K8s</span>
+            <span class="tag">GitHub Actions</span><span class="tag">Jenkins</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>AOSP, Native &amp; Security</h3>
+          <div class="tags">
+            <span class="tag">Binder IPC</span><span class="tag">AIDL / HIDL</span><span class="tag">HAL</span>
+            <span class="tag">SurfaceFlinger</span><span class="tag">SELinux</span><span class="tag">KeyStore</span>
+            <span class="tag">OAuth2 / JWT</span><span class="tag">FIDO</span><span class="tag">Cert-Pinning</span>
+            <span class="tag">Play Integrity</span><span class="tag">5G / eSIM</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Quality &amp; Governance</h3>
+          <div class="tags">
+            <span class="tag">CTS / VTS / STS</span><span class="tag">TDD</span><span class="tag">Espresso</span>
+            <span class="tag">MockK</span><span class="tag">Robolectric</span><span class="tag">Crashlytics</span>
+            <span class="tag">Splunk</span><span class="tag">SAFe Agile</span><span class="tag">Store Publishing</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="section-kicker">Career Highlights</div>
+      <h2>Selected Experience</h2>
+      <div class="timeline">
+        <div class="exp-item">
+          <div class="exp-header">
+            <div class="exp-title">Senior Mobile Engineer</div>
+            <div class="exp-date">Mar 2026 &ndash; Present</div>
+          </div>
+          <div class="exp-company">JPMorgan Chase (via SynapseTech) &bull; New York, NY</div>
+          <ul>
+            <li><strong>Enterprise Design System:</strong> Scaling reusable UI libraries with Kotlin, Jetpack Compose, and customized Material 3 (MDS) components as the unified source of truth across Chase features.</li>
+            <li><strong>MVI &amp; Open Banking:</strong> Driving modular MVI architecture (Flow, Coroutines) and real-time REST/GraphQL data layers for account aggregation, Payments, and OAuth2/JWT security flows.</li>
+            <li><strong>AI &amp; Quality:</strong> Pioneering secure AI-assisted development workflows (Claude, Cursor) and Espresso/MockK UI suites targeting 80%+ coverage with WCAG/A11y compliance.</li>
+          </ul>
+        </div>
+
+        <div class="exp-item">
+          <div class="exp-header">
+            <div class="exp-title">Principal Mobile Engineer, Team Lead &amp; Architect</div>
+            <div class="exp-date">Jan 2022 &ndash; Feb 2026</div>
+          </div>
+          <div class="exp-company">Verizon Wireless &bull; Basking Ridge, NJ</div>
+          <ul>
+            <li><strong>40M+ User Scale:</strong> Directed architecture for My Verizon Services (30M+) and My Verizon App (40M+); led Clean MVVM migration across a 500K-line codebase (<strong>&minus;30% bugs</strong>, <strong>+20% velocity</strong>).</li>
+            <li><strong>OEM &amp; AOSP Authority:</strong> Primary Technical Authority for Google Pixel, Samsung, and Motorola partnerships, overseeing CTS/VTS/STS compliance, C++ HAL patches, SELinux, and SurfaceFlinger analysis.</li>
+            <li><strong>Delivery &amp; Leadership:</strong> Re-engineered CI/CD pipelines (<strong>&minus;25% release cycle</strong>, <strong>&minus;30% QA effort</strong>) and led a team of 3 engineers on concurrency, performance tuning, and AI workflows.</li>
+          </ul>
+        </div>
+
+        <div class="exp-item">
+          <div class="exp-header">
+            <div class="exp-title">Senior Mobile Engineer</div>
+            <div class="exp-date">Jul 2019 &ndash; Jan 2022</div>
+          </div>
+          <div class="exp-company">Verizon Wireless (via AgreeYa Solutions) &bull; Basking Ridge, NJ</div>
+          <ul>
+            <li><strong>5G &amp; High-Scale Connectivity:</strong> Integrated framework-level 5G code, network security POCs, and FCM messaging serving 40M+ devices with AWS/Firebase middleware.</li>
+            <li><strong>Cross-Platform Launch:</strong> Built responsive multi-device UIs (+15% market reach) and spearheaded the modular MVVM GameBooster (Android &amp; iOS) launch.</li>
+          </ul>
+        </div>
+
+        <div class="exp-item">
+          <div class="exp-header">
+            <div class="exp-title">Earlier Engineering Leadership</div>
+            <div class="exp-date">Aug 2011 &ndash; Jul 2019</div>
+          </div>
+          <div class="exp-company">Samsung &bull; JPMorgan Chase &bull; Platys Group</div>
+          <ul>
+            <li><strong>Samsung (2017&ndash;2019):</strong> Setup Wizard &amp; VVM app preloading, rapid POCs, Firebase/REST APIs, and automated regression testing.</li>
+            <li><strong>JPMorgan Chase (2015&ndash;2017):</strong> Hardened Chase SDK with Cert-Pinning, OAuth, JWT, and ProGuard; built QR/NFC and Google Maps plugins.</li>
+            <li><strong>Platys Group (2011&ndash;2015):</strong> Full-stack mobile &amp; backend delivery using Java, Objective-C, Spring, Hibernate ORM, and MySQL.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="credentials">
+      <div class="section-kicker">Recognition &amp; Credentials</div>
+      <h2>Patent, Certifications &amp; Education</h2>
+      <div class="cred-grid">
+        <div class="card">
+          <div class="cred-title">Patent</div>
+          <div class="cred-item">Identity Fraud Mitigation</div>
+          <div class="cred-sub">Using mobile network biometric authentication</div>
+        </div>
+        <div class="card">
+          <div class="cred-title">Certifications</div>
+          <div class="cred-item">MIT Gen AI &amp; Data Science</div>
+          <div class="cred-sub">AWS Certified Cloud Practitioner &bull; Professional Scrum Master I (PSM I)</div>
+        </div>
+        <div class="card">
+          <div class="cred-title">Education</div>
+          <div class="cred-item">Master of Computer Applications (MCA)</div>
+          <div class="cred-sub">Bachelor of Computer Applications (BCA)</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <div class="container">
+      &copy; 2026 Akshay Faye &bull; Somerset, NJ &bull;
+      <a href="mailto:fayeakshay@gmail.com">fayeakshay@gmail.com</a> &bull;
+      <a href="https://www.linkedin.com/in/akshay-faye/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </div>
+  </footer>
+</body>
+</html>
